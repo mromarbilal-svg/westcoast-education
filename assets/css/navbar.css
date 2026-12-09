@@ -43,3 +43,94 @@ nav ul li.menu-item a:hover,
 nav ul li.menu-item a.active {
   color: var(--accent-color);
 }
+
+/* Mobil: menyn visas bara när hamburgaren är ikryssad */
+nav ul li.toggle {
+  order: 1;
+}
+
+nav ul li.menu-item {
+  display: none;
+  width: 100%;
+  text-align: center;
+  order: 2;
+}
+
+nav ul:has(li .menu-btn:checked) .menu-item {
+  display: block;
+}
+
+/* Hamburgerikonen */
+nav ul li .menu-btn {
+  display: none;
+}
+
+nav ul li .menu-icon {
+  display: block;
+  padding: 28px 20px;
+  cursor: pointer;
+}
+
+nav ul li .menu-icon .nav-icon,
+nav ul li .menu-icon .nav-icon::before,
+nav ul li .menu-icon .nav-icon::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--text-color-light);
+  transition: all 0.2s ease-out;
+}
+
+nav ul li .menu-icon .nav-icon {
+  position: relative;
+}
+
+nav ul li .menu-icon .nav-icon::before,
+nav ul li .menu-icon .nav-icon::after {
+  content: '';
+  position: absolute;
+}
+
+nav ul li .menu-icon .nav-icon::before {
+  top: -5px;
+}
+
+nav ul li .menu-icon .nav-icon::after {
+  top: 5px;
+}
+
+/* Gör om hamburgaren till ett kryss när menyn är öppen */
+nav ul li .menu-btn:checked ~ .menu-icon .nav-icon {
+  background: transparent;
+}
+
+nav ul li .menu-btn:checked ~ .menu-icon .nav-icon::before {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+nav ul li .menu-btn:checked ~ .menu-icon .nav-icon::after {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+/* Större skärmar: visa länkarna och dölj hamburgaren */
+@media (min-width: 768px) {
+  nav ul {
+    flex-wrap: nowrap;
+  }
+
+  nav ul li.logo {
+    flex: 1;
+    padding: 1rem 0;
+  }
+
+  nav ul li.menu-item {
+    display: block;
+    width: auto;
+  }
+
+  nav ul li.toggle {
+    display: none;
+  }
+}
