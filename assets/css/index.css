@@ -1,12 +1,12 @@
 @import './site.css';
 @import './navbar.css';
+@import './utilities.css';
 
 /* Startsidan, mobile first */
 #hero {
   background:
     linear-gradient(rgba(11, 60, 93, 0.6), rgba(11, 60, 93, 0.6)),
-    url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600')
-      no-repeat center center/cover;
+    url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600') no-repeat center center/cover;
   padding: 5rem 1.5rem;
   text-align: center;
   color: var(--text-color-light);

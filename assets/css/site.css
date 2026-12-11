@@ -2,6 +2,11 @@
 
 @import './colors.css';
 
+:root {
+  --max-width: 960px;
+  --page-width: 1200px;
+}
+
 * {
   margin: 0;
   padding: 0;
