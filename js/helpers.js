@@ -16,3 +16,27 @@ const createImage = (imageUrl, alt) => {
     image.setAttribute('alt', alt);
     return image;
 };
+
+
+// Skapar ett kort för en kurs med bild, titel och länk till detaljsidan
+const createCourseCard = (course, detailsUrl) => {
+    const card = createElement('section', 'card');
+    const image = createImage(course.imageUrl, course.title);
+
+    const body = createElement('div', 'card-body');
+    const meta = createElement(
+        'span',
+        'course-meta',
+        `${course.courseNumber} · ${course.days} dagar`,
+    );
+    const title = createElement('h3', null, course.title);
+    const link = createElement('a', 'btn', 'Läs mer');
+    link.setAttribute('href', `${detailsUrl}?courseId=${course.id}`);
+
+    body.appendChild(meta);
+    body.appendChild(title);
+    body.appendChild(link);
+    card.appendChild(image);
+    card.appendChild(body);
+    return card;
+};
