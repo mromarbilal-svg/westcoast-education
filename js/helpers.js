@@ -7,3 +7,12 @@ const createElement = (tag, className, text) => {
     if (text) element.textContent = text;
     return element;
 };
+
+
+// Skapar en bild med adress och alternativtext
+const createImage = (imageUrl, alt) => {
+    const image = createElement('img');
+    image.setAttribute('src', imageUrl);
+    image.setAttribute('alt', alt);
+    return image;
+};
