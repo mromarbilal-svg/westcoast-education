@@ -54,3 +54,8 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+
+#popular .center-text {
+  margin-bottom: 1rem;
+}

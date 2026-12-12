@@ -40,3 +40,11 @@ const createCourseCard = (course, detailsUrl) => {
     card.appendChild(body);
     return card;
 };
+
+
+// Visar en lista med kurser som kort i en behållare
+const displayCourses = (courseList, container, detailsUrl) => {
+    courseList.forEach((course) => {
+        container.appendChild(createCourseCard(course, detailsUrl));
+    });
+};
