@@ -52,3 +52,12 @@ const displayCourses = (courseList, container, detailsUrl) => {
 
 // Hämtar en kurs utifrån dess id, eller undefined om den inte finns
 const findCourse = (id) => courses.find((course) => course.id === +id);
+
+
+// Returnerar en lista med de sätt kursen kan läsas på
+const getCourseTypes = (course) => {
+    const types = [];
+    if (course.classroom) types.push('Klassrum');
+    if (course.distance) types.push('Distans');
+    return types;
+};
