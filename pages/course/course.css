@@ -1,0 +1,31 @@
+@import '../../assets/css/site.css';
+@import '../../assets/css/navbar.css';
+@import '../../assets/css/utilities.css';
+
+.details {
+    padding: 2rem 1.5rem;
+}
+
+.details .card img {
+    height: 250px;
+}
+
+.details h1 {
+    color: var(--primary-color);
+}
+
+.info-list {
+    list-style: none;
+    margin: 0.5rem 0 1rem;
+}
+
+.info-list li {
+    padding: 0.4rem 0;
+    border-bottom: solid 1px var(--border-color);
+}
+
+@media (min-width: 768px) {
+    .details .card img {
+        height: 400px;
+    }
+}
