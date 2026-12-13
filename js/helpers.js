@@ -61,3 +61,15 @@ const getCourseTypes = (course) => {
     if (course.distance) types.push('Distans');
     return types;
 };
+
+
+// Visar ett meddelande för användaren, rött om det är ett fel
+const showMessage = (element, text, isError) => {
+    element.textContent = text;
+    element.classList.remove('hidden');
+    if (isError) {
+        element.classList.add('error');
+    } else {
+        element.classList.remove('error');
+    }
+};
