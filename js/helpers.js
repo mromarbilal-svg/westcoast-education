@@ -48,3 +48,7 @@ const displayCourses = (courseList, container, detailsUrl) => {
         container.appendChild(createCourseCard(course, detailsUrl));
     });
 };
+
+
+// Hämtar en kurs utifrån dess id, eller undefined om den inte finns
+const findCourse = (id) => courses.find((course) => course.id === +id);
