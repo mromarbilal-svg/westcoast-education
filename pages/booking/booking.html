@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./booking.css" />
+    <script src="../../data/courses.js" defer></script>
+    <script src="../../data/users.js" defer></script>
+    <script src="../../data/bookings.js" defer></script>
+    <script src="../../js/helpers.js" defer></script>
+    <script src="./booking.js" defer></script>
+    <title>Westcoast Education | Bokning</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <ul class="menu">
+                    <li class="logo">
+                        <a href="../../index.html">Westcoast <span>Education</span></a>
+                    </li>
+                    <li class="toggle">
+                        <input class="menu-btn" type="checkbox" id="menu-btn" />
+                        <label class="menu-icon" for="menu-btn"><span class="nav-icon"></span></label>
+                    </li>
+                    <li class="menu-item">
+                        <a href="../../index.html">Start</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="active" href="../courses/courses.html">Kurser</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="../admin/admin.html">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="booking container">
+        <h1 class="page-title">Boka kurs</h1>
+        <h2 id="course-title" class="center-text"></h2>
+        <p id="message" class="message hidden"></p>
+
+        <!-- Steg 1: Logga in eller skapa konto -->
+        <article id="account-area" class="account-area">
+            <form id="login-form" class="form">
+                <h3>Logga in</h3>
+                <div class="form-control">
+                    <label for="login-email">E-post</label>
+                    <input type="email" id="login-email" required />
+                </div>
+                <div class="form-control">
+                    <label for="login-password">Lösenord</label>
+                    <input type="password" id="login-password" required />
+                </div>
+                <button class="btn" type="submit">Logga in</button>
+            </form>
+
+            <form id="register-form" class="form">
+                <h3>Skapa konto</h3>
+                <div class="form-control">
+                    <label for="register-name">Namn</label>
+                    <input type="text" id="register-name" required />
+                </div>
+                <div class="form-control">
+                    <label for="register-email">E-post</label>
+                    <input type="email" id="register-email" required />
+                </div>
+                <div class="form-control">
+                    <label for="register-password">Lösenord</label>
+                    <input type="password" id="register-password" required />
+                </div>
+                <button class="btn" type="submit">Skapa konto</button>
+            </form>
+        </article>
+
+        <!-- Steg 2: Fyll i bokningsuppgifter -->
+        <form id="booking-form" class="form hidden">
+            <h3>Dina uppgifter</h3>
+            <div class="form-control">
+                <label for="name">Kundnamn</label>
+                <input type="text" id="name" required />
+            </div>
+            <div class="form-control">
+                <label for="address">Faktureringsadress</label>
+                <input type="text" id="address" required />
+            </div>
+            <div class="form-control">
+                <label for="email">E-postadress</label>
+                <input type="email" id="email" required />
+            </div>
+            <div class="form-control">
+                <label for="phone">Mobilnummer</label>
+                <input type="tel" id="phone" required />
+            </div>
+            <div class="form-control">
+                <label for="type">Klassrum eller distans</label>
+                <select id="type"></select>
+            </div>
+            <button class="btn" type="submit">Boka</button>
+        </form>
+    </main>
+</body>
+
+</html>

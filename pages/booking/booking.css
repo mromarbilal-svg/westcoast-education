@@ -1,0 +1,33 @@
+@import '../../assets/css/site.css';
+@import '../../assets/css/navbar.css';
+@import '../../assets/css/utilities.css';
+
+.booking {
+    padding: 0 1.5rem;
+}
+
+.booking h2 {
+    margin: 0.5rem 0 1rem;
+    color: var(--secondary-color);
+}
+
+.account-area {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.form h3 {
+    color: var(--primary-color);
+}
+
+#booking-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .account-area {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

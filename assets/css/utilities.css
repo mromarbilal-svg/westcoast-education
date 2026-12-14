@@ -45,3 +45,33 @@
 .message.error {
     background: var(--error-color);
 }
+
+/* Formulär som används på bokningssidan och adminsidan */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--background-white);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-control label {
+    display: block;
+    font-size: 0.9rem;
+}
+
+.form-control input,
+.form-control select {
+    width: 100%;
+    padding: 0.6rem;
+    border: solid 1px var(--border-color);
+    border-radius: 0.4rem;
+}
+
+.form-control input:focus,
+.form-control select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
