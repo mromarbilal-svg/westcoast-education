@@ -27,6 +27,8 @@ const initApp = () => {
     document
         .querySelector('#register-form')
         .addEventListener('submit', handleRegister);
+
+    bookingForm.addEventListener('submit', handleBooking);
 };
 
 // Lägger till de sätt kursen kan läsas på i listan
@@ -91,6 +93,30 @@ const handleRegister = (e) => {
     users.push(user);
 
     showBookingForm(user);
+};
+
+
+// Sparar användarens uppgifter och lägger till bokningen
+const handleBooking = (e) => {
+    e.preventDefault();
+    currentUser.name = document.querySelector('#name').value;
+    currentUser.address = document.querySelector('#address').value;
+    currentUser.email = document.querySelector('#email').value;
+    currentUser.phone = document.querySelector('#phone').value;
+
+    bookings.push({
+        id: bookings.length + 1,
+        courseId: course.id,
+        userId: currentUser.id,
+        type: typeSelect.value,
+    });
+
+    bookingForm.classList.add('hidden');
+    showMessage(
+        message,
+        `Tack ${currentUser.name}! Du är bokad på ${course.title} (${typeSelect.value}).`,
+        false,
+    );
 };
 
 document.addEventListener('DOMContentLoaded', initApp);
