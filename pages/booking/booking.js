@@ -23,6 +23,10 @@ const initApp = () => {
     document
         .querySelector('#login-form')
         .addEventListener('submit', handleLogin);
+
+    document
+        .querySelector('#register-form')
+        .addEventListener('submit', handleRegister);
 };
 
 // Lägger till de sätt kursen kan läsas på i listan
@@ -61,6 +65,30 @@ const handleLogin = (e) => {
         showMessage(message, 'Fel e-post eller lösenord.', true);
         return;
     }
+
+    showBookingForm(user);
+};
+
+
+// Skapar ett nytt konto om e-postadressen inte redan används
+const handleRegister = (e) => {
+    e.preventDefault();
+    const email = document.querySelector('#register-email').value;
+
+    if (users.find((user) => user.email === email)) {
+        showMessage(message, 'E-postadressen används redan. Logga in.', true);
+        return;
+    }
+
+    const user = {
+        id: users.length + 1,
+        name: document.querySelector('#register-name').value,
+        address: '',
+        email: email,
+        phone: '',
+        password: document.querySelector('#register-password').value,
+    };
+    users.push(user);
 
     showBookingForm(user);
 };
