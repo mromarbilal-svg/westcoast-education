@@ -19,6 +19,10 @@ const initApp = () => {
 
     courseTitle.textContent = `${course.courseNumber} ${course.title}`;
     fillTypeOptions();
+
+    document
+        .querySelector('#login-form')
+        .addEventListener('submit', handleLogin);
 };
 
 // Lägger till de sätt kursen kan läsas på i listan
@@ -40,6 +44,25 @@ const showBookingForm = (user) => {
     accountArea.classList.add('hidden');
     bookingForm.classList.remove('hidden');
     showMessage(message, `Välkommen ${user.name}!`, false);
+};
+
+
+// Loggar in om e-post och lösenord stämmer med en användare
+const handleLogin = (e) => {
+    e.preventDefault();
+    const email = document.querySelector('#login-email').value;
+    const password = document.querySelector('#login-password').value;
+
+    const user = users.find(
+        (user) => user.email === email && user.password === password,
+    );
+
+    if (!user) {
+        showMessage(message, 'Fel e-post eller lösenord.', true);
+        return;
+    }
+
+    showBookingForm(user);
 };
 
 document.addEventListener('DOMContentLoaded', initApp);
