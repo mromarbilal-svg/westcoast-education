@@ -11,3 +11,34 @@ const getCustomersForCourse = (courseId) => {
         return `${user.name}, ${user.email} (${booking.type})`;
     });
 };
+
+
+// Skapar en ruta för en kurs med en lista över bokade kunder
+const createAdminCourseItem = (course) => {
+    const item = createElement('section', 'admin-course');
+    const title = createElement(
+        'h3',
+        null,
+        `${course.courseNumber} ${course.title}`,
+    );
+    const info = createElement(
+        'p',
+        'course-meta',
+        `${course.days} dagar · ${course.price} kr`,
+    );
+    item.appendChild(title);
+    item.appendChild(info);
+
+    const customers = getCustomersForCourse(course.id);
+    if (customers.length === 0) {
+        item.appendChild(createElement('p', null, 'Inga bokningar ännu.'));
+        return item;
+    }
+
+    const list = createElement('ul');
+    customers.forEach((customer) => {
+        list.appendChild(createElement('li', null, customer));
+    });
+    item.appendChild(list);
+    return item;
+};
