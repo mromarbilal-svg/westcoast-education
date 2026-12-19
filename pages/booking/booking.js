@@ -31,7 +31,7 @@ const initApp = () => {
     bookingForm.addEventListener('submit', handleBooking);
 };
 
-// Lägger till de sätt kursen kan läsas på i listan
+
 const fillTypeOptions = () => {
     getCourseTypes(course).forEach((type) => {
         typeSelect.appendChild(createElement('option', null, type));
@@ -39,7 +39,7 @@ const fillTypeOptions = () => {
 };
 
 
-// Döljer inloggningen och visar bokningsformuläret ifyllt med användarens uppgifter
+
 const showBookingForm = (user) => {
     currentUser = user;
     document.querySelector('#name').value = user.name;
@@ -53,7 +53,7 @@ const showBookingForm = (user) => {
 };
 
 
-// Loggar in om e-post och lösenord stämmer med en användare
+
 const handleLogin = (e) => {
     e.preventDefault();
     const email = document.querySelector('#login-email').value;
@@ -72,7 +72,7 @@ const handleLogin = (e) => {
 };
 
 
-// Skapar ett nytt konto om e-postadressen inte redan används
+
 const handleRegister = (e) => {
     e.preventDefault();
     const email = document.querySelector('#register-email').value;
@@ -96,7 +96,7 @@ const handleRegister = (e) => {
 };
 
 
-// Sparar användarens uppgifter och lägger till bokningen
+
 const handleBooking = (e) => {
     e.preventDefault();
     currentUser.name = document.querySelector('#name').value;

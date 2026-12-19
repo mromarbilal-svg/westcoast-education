@@ -13,7 +13,7 @@ const initApp = () => {
     displayCourseDetails(course);
 };
 
-// Visar all information om kursen samt en knapp för att boka
+
 const displayCourseDetails = (course) => {
     const card = createElement('section', 'card');
     const image = createImage(course.imageUrl, course.title);

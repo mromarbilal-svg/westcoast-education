@@ -37,7 +37,7 @@ a {
   text-decoration: none;
 }
 
-/* Kurskort som används på startsidan och kurssidan */
+
 .course-grid {
   display: grid;
   grid-template-columns: 1fr;

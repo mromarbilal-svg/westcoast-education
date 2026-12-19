@@ -46,7 +46,7 @@
     background: var(--error-color);
 }
 
-/* Formulär som används på bokningssidan och adminsidan */
+
 .form {
     display: flex;
     flex-direction: column;

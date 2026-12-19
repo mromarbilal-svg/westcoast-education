@@ -50,11 +50,11 @@ const displayCourses = (courseList, container, detailsUrl) => {
 };
 
 
-// Hämtar en kurs utifrån dess id, eller undefined om den inte finns
+
 const findCourse = (id) => courses.find((course) => course.id === +id);
 
 
-// Returnerar en lista med de sätt kursen kan läsas på
+
 const getCourseTypes = (course) => {
     const types = [];
     if (course.classroom) types.push('Klassrum');
@@ -63,7 +63,7 @@ const getCourseTypes = (course) => {
 };
 
 
-// Visar ett meddelande för användaren, rött om det är ett fel
+
 const showMessage = (element, text, isError) => {
     element.textContent = text;
     element.classList.remove('hidden');

@@ -1,4 +1,4 @@
-// Testanvändare för inloggning (endast påhittade testdata)
+
 const users = [
     {
         id: 1,

@@ -4,7 +4,7 @@ const initApp = () => {
     displayPopularCourses();
 };
 
-// Visar bara kurserna som är markerade som populära
+
 const displayPopularCourses = () => {
     const popularList = courses.filter((course) => course.isPopular);
     displayCourses(

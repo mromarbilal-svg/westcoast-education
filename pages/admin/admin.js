@@ -2,7 +2,7 @@ const adminCourses = document.querySelector('#admin-courses');
 const message = document.querySelector('#message');
 const courseForm = document.querySelector('#course-form');
 
-// Hämtar alla kunder som har bokat en viss kurs
+
 const getCustomersForCourse = (courseId) => {
     const courseBookings = bookings.filter(
         (booking) => booking.courseId === courseId,
@@ -14,7 +14,7 @@ const getCustomersForCourse = (courseId) => {
 };
 
 
-// Skapar en ruta för en kurs med en lista över bokade kunder
+
 const createAdminCourseItem = (course) => {
     const item = createElement('section', 'admin-course');
     const title = createElement(
@@ -45,7 +45,7 @@ const createAdminCourseItem = (course) => {
 };
 
 
-// Visar alla kurser, rensar listan först så att den kan visas igen
+
 const displayAdminCourses = () => {
     adminCourses.innerHTML = '';
     courses.forEach((course) => {
@@ -53,7 +53,7 @@ const displayAdminCourses = () => {
     });
 };
 
-// Lägger till en ny kurs från formuläret och visar listan igen
+
 const handleAddCourse = (e) => {
     e.preventDefault();
     const course = {

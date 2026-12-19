@@ -2,7 +2,7 @@
 @import './navbar.css';
 @import './utilities.css';
 
-/* Startsidan, mobile first */
+
 #hero {
   background:
     linear-gradient(rgba(11, 60, 93, 0.6), rgba(11, 60, 93, 0.6)),
