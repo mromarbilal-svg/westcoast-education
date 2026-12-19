@@ -1,5 +1,6 @@
 const adminCourses = document.querySelector('#admin-courses');
 const message = document.querySelector('#message');
+const courseForm = document.querySelector('#course-form');
 
 // Hämtar alla kunder som har bokat en viss kurs
 const getCustomersForCourse = (courseId) => {
@@ -52,8 +53,33 @@ const displayAdminCourses = () => {
     });
 };
 
+// Lägger till en ny kurs från formuläret och visar listan igen
+const handleAddCourse = (e) => {
+    e.preventDefault();
+    const course = {
+        id: courses.length + 1,
+        courseNumber: document.querySelector('#course-number').value,
+        title: document.querySelector('#title').value,
+        days: +document.querySelector('#days').value,
+        price: +document.querySelector('#price').value,
+        classroom: true,
+        distance: true,
+        startDate: 'Ej planerat',
+        imageUrl:
+            'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800',
+        description: '',
+        isPopular: false,
+    };
+    courses.push(course);
+
+    courseForm.reset();
+    displayAdminCourses();
+    showMessage(message, `Kursen ${course.title} har lagts till.`, false);
+};
+
 const initApp = () => {
     displayAdminCourses();
+    courseForm.addEventListener('submit', handleAddCourse);
 };
 
 document.addEventListener('DOMContentLoaded', initApp);
