@@ -42,3 +42,18 @@ const createAdminCourseItem = (course) => {
     item.appendChild(list);
     return item;
 };
+
+
+// Visar alla kurser, rensar listan först så att den kan visas igen
+const displayAdminCourses = () => {
+    adminCourses.innerHTML = '';
+    courses.forEach((course) => {
+        adminCourses.appendChild(createAdminCourseItem(course));
+    });
+};
+
+const initApp = () => {
+    displayAdminCourses();
+};
+
+document.addEventListener('DOMContentLoaded', initApp);
